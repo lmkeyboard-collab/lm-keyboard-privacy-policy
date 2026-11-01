@@ -356,7 +356,7 @@
         <span class="eyebrow">Your words. Your privacy.</span>
         <h1 id="page-title">Privacy, typed clearly.</h1>
         <p>How LM Keyboard for iOS and Android handles keyboard input, dictionary tools, AI translation, and information connected with your use of the app.</p>
-        <div class="updated"><span aria-hidden="true"></span> Last Updated: October 24, 2026</div>
+        <div class="updated"><span aria-hidden="true"></span> Last Updated: November 1, 2026</div>
       </div>
       <div class="hero-art" aria-hidden="true">
         <div id="heroLogoMount"></div>
@@ -453,7 +453,7 @@
           <h2>Permissions</h2>
           <p>Depending on your platform and the features you choose, LM Keyboard may request limited access to device capabilities. A permission is requested only when it is needed to provide a requested feature.</p>
           <ul>
-            <li><strong>Full Keyboard Access (iOS)</strong> is requested only when you choose to use AI translation or online dictionary updates that require network access or communication with the containing LM Keyboard app. Basic typing remains available without Full Keyboard Access.</li>
+            <li><strong>Full Keyboard Access (iOS)</strong> may be required for optional network or shared-data features such as AI translation, online dictionary updates, clipboard actions that you explicitly initiate (for example, copy, cut, or paste), and downloading optional pronunciation audio. Basic typing remains available without Full Keyboard Access.</li>
             <li><strong>Internet access</strong> is used for AI translation through Google Gemini, online dictionary updates, Google AdMob advertising in the containing app, and related security functions.</li>
             <li><strong>Photos, optional</strong>, may be requested when you choose a photo for a custom keyboard theme. LM Keyboard uses the selected photo to create or display that theme and does not use it for advertising or AI translation. You can change or revoke photo access in device settings.</li>
             <li><strong>Microphone, optional</strong>, may be requested when you choose to record and submit a pronunciation or voice contribution. The microphone is used only for the recording action you initiate; LM Keyboard does not continuously record audio in the background.</li>
@@ -471,10 +471,17 @@
         <section class="card" id="advertising">
           <span class="section-no">09 · Advertising</span>
           <h2>Advertising</h2>
-          <p>LM Keyboard uses Google AdMob, provided by Google LLC, to display advertisements in the main or containing mobile application and to help support development and maintenance. Advertising is not displayed inside the keyboard extension or keyboard interface. The content you type, text submitted for translation, dictionary content, and clipboard content are not provided to Google AdMob for selecting or personalizing advertisements.</p>
-          <p>The Google Mobile Ads SDK may automatically collect or process information such as your IP address, which may be used to estimate general location; device and advertising identifiers; app and ad interactions, including app launches, taps, and video views; advertisements shown to you; and diagnostic or performance information. Google may use this information to deliver and measure advertisements, perform analytics, prevent fraud and abuse, improve its advertising services, and limit how often an advertisement is shown.</p>
-          <p>Advertisements may be personalized or non-personalized depending on your region, device settings, consent choices, and applicable law. Where required, LM Keyboard will request consent or present privacy choices before requesting ads. On iOS, LM Keyboard will use Apple’s App Tracking Transparency framework before allowing tracking across other companies’ apps or websites when permission is required. Refusing tracking or personalized advertising does not necessarily remove all advertisements; contextual or non-personalized advertisements may still be displayed.</p>
-          <p>You can reset or delete the advertising identifier using the privacy or advertising controls available in your device settings. Where required, LM Keyboard will also provide a way to review or change applicable advertising privacy choices. For more information about Google’s data practices, see the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information from sites or apps that use its services</a>.</p>
+          <p>LM Keyboard uses Google AdMob, provided by Google LLC, to display advertisements in the main or containing mobile application and to help support development and maintenance. Advertising is not displayed inside the KeyboardExtension or keyboard interface.</p>
+
+          <p>In the iOS Release version, Google Mobile Ads is configured for limited, non-personalized advertising. Publisher First-Party ID is disabled, ad personalization is disabled, and the limited-ad signal is enabled. LM Keyboard does not request permission through Apple’s App Tracking Transparency framework, does not directly access the Identifier for Advertisers (IDFA), and does not use AdMob to track users across other companies’ apps or websites.</p>
+
+          <p>Even in limited-ad mode, Google may process limited technical information needed to deliver and measure advertisements, prevent fraud and abuse, diagnose performance or reliability problems, maintain security, and comply with legal obligations. Depending on Google’s SDK behavior and the user’s region, this information may include an IP address used to estimate coarse location, advertisements displayed, interactions with advertisements or the app, and limited diagnostic or performance information. Google states that limited ads disable personalization and features requiring a local identifier.</p>
+
+          <p>LM Keyboard uses Google’s User Messaging Platform (UMP) to present consent notices and privacy choices where required by regional law. These choices do not enable personalized advertising in the iOS Release version because Release advertising remains configured for limited, non-personalized operation.</p>
+
+          <p>Keyboard input, translation text, dictionary content, dictionary searches, voice recordings, selected theme photos, and clipboard content are not provided to Google AdMob or used to select, personalize, or measure advertisements. Optional translation text, dictionary contributions, and voice recordings may still be transmitted when you deliberately use those separate features, as explained elsewhere in this policy.</p>
+
+          <p>For more information about Google’s data practices, see the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information from sites or apps that use its services</a>.</p>
         </section>
 
         <section class="card" id="third-party">
