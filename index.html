@@ -173,7 +173,7 @@
       width: 100%; min-width: 0; max-width: 100%;
       padding: clamp(26px, 5vw, 46px); border: 1px solid var(--line); border-radius: var(--radius);
       background: var(--surface); box-shadow: var(--shadow);
-      opacity: 0; transform: translateY(16px);
+      opacity: 1; transform: none;
       transition: opacity .55s ease, transform .55s ease, border-color .2s;
     }
     .card.visible { opacity: 1; transform: translateY(0); }
@@ -351,12 +351,12 @@
   </header>
 
   <main id="content">
-    <section class="hero" id="top" aria-labelledby="page-title">
+    <section class="hero" id="hero" aria-labelledby="page-title">
       <div>
         <span class="eyebrow">Your words. Your privacy.</span>
         <h1 id="page-title">Privacy, typed clearly.</h1>
         <p>How LM Keyboard for iOS and Android handles keyboard input, dictionary tools, themes, advertising, and information connected with your use of the app.</p>
-        <div class="updated"><span aria-hidden="true"></span> Last Updated: November 3, 2026</div>
+        <div class="updated"><span aria-hidden="true"></span> Last Updated: December 28, 2026</div>
       </div>
       <div class="hero-art" aria-hidden="true">
         <div id="heroLogoMount"></div>
@@ -409,12 +409,13 @@
           <h2>Information We Collect</h2>
           <p>LM Keyboard is designed to avoid collecting unnecessary personal information. Depending on the features you choose to use and how the app is configured, information processed may include:</p>
           <ul>
-            <li><strong>App settings and preferences</strong>, such as selected language, theme, keyboard layout, font choices, animation/effect settings, Mon typing preferences, Myanmar Helper Keys preferences, and dictionary settings. These preferences are generally stored locally on your device or in shared app/keyboard storage so the containing app and keyboard extension can use the same settings.</li>
+            <li><strong>App settings and preferences</strong>, such as selected language, theme, keyboard layout, font choices, animation/effect settings, Mon typing preferences, Myanmar Helper Keys preferences, toolbar order, and dictionary settings. These preferences are generally stored locally on your device or in shared app/keyboard storage so the containing app and keyboard extension can use the same settings.</li>
             <li><strong>Dictionary activity</strong>, such as saved words, favorites, or search history, if these features are enabled.</li>
             <li><strong>Test Keyboard notebook content</strong>, such as pages and text you type in the in-app Test Keyboard notebook. This content is stored locally on your device for the feature to work and is not treated as ordinary keyboard input sent to an online service.</li>
             <li><strong>Dictionary contributions you deliberately submit</strong>, such as meaning corrections, suggested new words, comments, language fields, and optional pronunciation/voice recordings. These submissions may be sent to LM Keyboard’s backend for review and dictionary maintenance.</li>
             <li><strong>Photos you deliberately select</strong> when creating or changing a keyboard theme. LM Keyboard accesses only the photos you select through the platform’s permission or photo-selection interface and uses them to provide the requested theme.</li>
-            <li><strong>Basic technical information</strong>, such as app version, operating-system version, device category, diagnostic events, and crash information, only if diagnostic features are used.</li>
+            <li><strong>Basic technical information</strong>, such as app version, operating-system version, device category, network information and diagnostic events. Network services and the advertising SDK may also process IP addresses, device identifiers, app interactions, advertising data and diagnostic or performance information as described below.</li>
+            <li><strong>Optional online AI translation</strong>, including text you choose to translate using an online provider, the language settings needed to process the request, and the API credential you choose to configure. See “Dictionary Features” for details.</li>
             <li><strong>Support communications</strong> you send to us, including your message and contact information.</li>
           </ul>
           <p>LM Keyboard does not sell personal information or use keyboard input, dictionary content, or clipboard content for behavioral advertising. We limit any processing to information that is relevant and reasonably necessary for a disclosed feature, support request, advertising function in the main app, security purpose, or legal obligation. Where the GDPR applies, personal information is processed only when an appropriate lawful basis applies, such as consent, performance of a requested service, compliance with law, or a legitimate interest that is not overridden by your rights.</p>
@@ -425,24 +426,26 @@
           <h2>Keyboard Input</h2>
           <p><strong>Ordinary keyboard input is processed to provide typing functionality.</strong> LM Keyboard does not record, store, or transmit everything you type merely because the keyboard is active.</p>
           <p>Apple iOS and Google Android apply their own protections to third-party keyboards, secure text fields, permissions, and app data. On iOS, Full Keyboard Access may be enabled manually for optional online dictionary updates, user-initiated clipboard actions, optional pronunciation-audio downloads, or other network/shared-data features that require access beyond basic typing. It is not required for basic typing. On Android, the keyboard is enabled and managed through the device’s language and input settings.</p>
-          <p>Text leaves your device only when you deliberately use a feature that requires online processing, such as an online dictionary request, a dictionary contribution you choose to submit, or an optional pronunciation/voice feature. Toolbar dictionary search text and typing preferences are processed only as needed to provide those features and are not used to build an advertising profile. See “Dictionary Features” and “Permissions” below.</p>
+          <p>On iOS, ordinary typing, local word suggestions, and toolbar Meaning and Emoji searches use on-device processing and local dictionary data. A deliberate copy, cut, or paste action uses the system clipboard; text pasted into a local search is used to perform that search. These actions do not by themselves send the text to an advertising service. Text may be sent to a service when you deliberately use a network-dependent feature, such as online translation, a dictionary contribution, or an online pronunciation feature. Network requests for updates or advertising may also occur without sending your typing or local search text. See “Dictionary Features” and “Permissions” below.</p>
         </section>
 
         <section class="card" id="dictionary">
           <span class="section-no">05 · Language tools</span>
           <h2>Dictionary Features</h2>
           <p>LM Keyboard may provide word lookup, suggestions, favorites, recent searches, or user-added dictionary entries. Where possible, these features operate locally on your device or through storage protected by the security controls of iOS or Android and accessible only to the relevant LM Keyboard app components.</p>
-          <p>If a dictionary lookup requires an online service, the word or phrase you deliberately submit and the minimum technical data needed to return the result may be transmitted to the service. LM Keyboard does not transmit unrelated keyboard input as part of a dictionary lookup.</p>
-          <p>If you deliberately submit a dictionary report, corrected meaning, new word, comment, or optional pronunciation/voice recording, LM Keyboard may send that submission to its backend for review by an administrator. Approved dictionary content may later be synchronized to LM Keyboard dictionary distribution sources so it can be made available to users. Do not include unrelated personal or confidential information in dictionary submissions.</p>
+          <p>On iOS, downloaded suggestion dictionaries and meaning dictionaries are used locally for ordinary typing suggestions and toolbar Meaning searches. Dictionary download and update requests retrieve language resources and version information from distribution services; they may disclose ordinary connection information, such as an IP address, to those services. If an optional lookup on a supported platform requires an online service, the word or phrase you deliberately submit and the technical data needed for the result may be transmitted. Unrelated keyboard input is not needed for a dictionary lookup.</p>
+          <p>If you choose Submit Report or Suggest New Word, the words, language fields, proposed meanings, comments and any pronunciation recording you attach may be sent to the dictionary backend, including Google Apps Script and associated Google-hosted storage, for administrator review. A submission is not automatically an approved public dictionary entry. Approved dictionary content and approved pronunciation recordings may later be published or distributed through dictionary resources to other users. Do not include unrelated personal or confidential information or recordings of other people without permission. You can contact the privacy team to request review or deletion; see “Data Retention”.</p>
+          <p><strong>Optional AI translation (iOS).</strong> If you enable or use online translation with Google Gemini, the text selected or entered for translation, relevant language instructions and technical request information may be sent to Google to generate a result. If you supply a Gemini API key, the app stores the configured credential in its settings for the connection and sends it to Google to authenticate API requests. Testing the connection can contact Google even without translation text. You can choose the local-only strategy or disable online AI translation in Settings, and clear the saved API key. Avoid submitting sensitive or confidential text to an online translation provider.</p>
+          <p>Google handles Gemini API requests according to its applicable <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener noreferrer">Gemini API terms</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a>. Its handling and retention of prompts and responses may depend on the service and account configuration. Local dictionary searches and ordinary typing do not require an AI request.</p>
         </section>
 
         <section class="card" id="permissions">
           <span class="section-no">06 · Device access</span>
           <h2>Permissions</h2>
-          <p>Depending on your platform and the features you choose, LM Keyboard may request limited access to device capabilities. A permission is requested only when it is needed to provide a requested feature.</p>
+          <p>Depending on your platform and the features you choose, LM Keyboard may request limited access to device capabilities. Permissions support the features described below; you can review them in your device settings.</p>
           <ul>
             <li><strong>Full Keyboard Access (iOS)</strong> may be required for optional network or shared-data features such as online dictionary updates, clipboard actions that you explicitly initiate (for example, copy, cut, or paste), and downloading optional pronunciation audio. Basic typing remains available without Full Keyboard Access.</li>
-            <li><strong>Internet access</strong> is used for online dictionary updates and related dictionary services, optional pronunciation/voice features where applicable, Google AdMob advertising in the containing app, and related security functions.</li>
+            <li><strong>Internet access</strong> is used for online dictionary updates and related dictionary services, optional pronunciation/voice features where applicable, optional online AI translation or connection testing, Google AdMob advertising in the containing app, and related security functions.</li>
             <li><strong>Photos, optional</strong>, may be requested when you choose a photo for a custom keyboard theme. LM Keyboard uses the selected photo to create or display that theme and does not use it for advertising. You can change or revoke photo access in device settings.</li>
             <li><strong>Microphone, optional</strong>, may be requested when you choose to record and submit a pronunciation or voice contribution. The microphone is used only for the recording action you initiate; LM Keyboard does not continuously record audio in the background.</li>
           </ul>
@@ -459,24 +462,25 @@
         <section class="card" id="advertising">
           <span class="section-no">08 · Advertising</span>
           <h2>Advertising</h2>
-          <p>LM Keyboard uses Google AdMob, provided by Google LLC, to display advertisements in the main or containing mobile application and to help support development and maintenance. Advertising is not displayed inside the KeyboardExtension or keyboard interface.</p>
+          <p>LM Keyboard uses Google AdMob, provided by Google LLC, to support development and maintenance through advertising in the containing application. On iOS, advertising is limited to banner placements on the main Dictionary, Favorite and Settings areas. The theme Apply action does not display a full-screen ad. Advertising is not displayed inside the iOS keyboard extension or keyboard interface. Advertising formats and availability on Android may differ.</p>
 
-          <p>In the iOS Release version, Google Mobile Ads is configured for limited, non-personalized advertising. Publisher First-Party ID is disabled, ad personalization is disabled, and the limited-ad signal is enabled. LM Keyboard does not request permission through Apple’s App Tracking Transparency framework, does not directly access the Identifier for Advertisers (IDFA), and does not use AdMob to track users across other companies’ apps or websites.</p>
+          <p>Advertising delivery and personalization depend on the applicable platform restrictions, consent choices, Google’s service configuration and its SDK behavior. Google may use app-scoped identifiers and other permitted signals for advertising and measurement. The iOS app does not display an App Tracking Transparency authorization prompt in its current configuration; it must not use data for cross-company tracking without the authorization required by Apple. Not displaying this prompt does not by itself mean that the advertising SDK collects no identifiers or other data.</p>
 
-          <p>Even in limited-ad mode, Google may process limited technical information needed to deliver and measure advertisements, prevent fraud and abuse, diagnose performance or reliability problems, maintain security, and comply with legal obligations. Depending on Google’s SDK behavior and the user’s region, this information may include an IP address used to estimate coarse location, advertisements displayed, interactions with advertisements or the app, and limited diagnostic or performance information. Google states that limited ads disable personalization and features requiring a local identifier.</p>
+          <p>Google may process information to deliver and measure advertisements, support advertising analytics, prevent fraud and abuse, diagnose reliability issues and maintain security. Depending on the SDK, device, region and settings, that information may include IP address and approximate location, device or app-scoped identifiers, advertisements displayed, app or ad interactions, crash information, and diagnostic or performance information. Some information may be processed even when advertising is not personalized.</p>
 
-          <p>LM Keyboard uses Google’s User Messaging Platform (UMP) to present consent notices and privacy choices where required by regional law. These choices do not enable personalized advertising in the iOS Release version because Release advertising remains configured for limited, non-personalized operation.</p>
+          <p>The iOS app uses Google’s User Messaging Platform (UMP) to obtain applicable advertising consent information and present required privacy messages when available. The app gates new banner requests on the SDK’s reported ability to request ads and its own consent lifecycle. When UMP indicates that privacy options are required, open Settings → About LM Keyboard → Privacy Choices to review or change those choices. The availability of notices and options depends on the user’s region and Google’s published policy-message configuration. You may also contact the privacy team to exercise applicable consent or opt-out rights.</p>
 
           <p>Keyboard input, dictionary content, dictionary searches, voice recordings, selected theme photos, and clipboard content are not provided to Google AdMob or used to select, personalize, or measure advertisements. Dictionary contributions and voice recordings may still be transmitted when you deliberately use those separate features, as explained elsewhere in this policy.</p>
 
           <p>For more information about Google’s data practices, see the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information from sites or apps that use its services</a>.</p>
+          <p>If an ad includes an AdChoices or ad information control, you can use it to inspect the information Google makes available about that ad and its delivery, or report the ad when that option is offered. For a concern about an inappropriate, misleading or age-inappropriate advertisement, you may also <a href="mailto:monwordnmw@gmail.com?subject=LM%20Keyboard%20Ad%20Report">email the LM Keyboard privacy team</a>. Include the approximate date, app screen and an ad screenshot if safe to do so; do not include unrelated typed content or sensitive information.</p>
         </section>
 
         <section class="card" id="third-party">
           <span class="section-no">09 · Providers</span>
           <h2>Third-Party Services</h2>
           <p>LM Keyboard uses Google AdMob, provided by Google LLC, for advertising and related measurement, analytics, security, and fraud-prevention functions. Google’s processing is governed by the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.</p>
-          <p>The external services currently identified in LM Keyboard include Google AdMob for advertising. LM Keyboard’s dictionary contribution and synchronization workflow may also use developer-controlled services and repositories, including Google-hosted backend/storage services, GitHub, and Hugging Face, to review, store, synchronize, or distribute approved dictionary and pronunciation data. Only information you deliberately submit for those dictionary features should be included in that workflow. LM Keyboard does not use a third-party analytics or crash-reporting service. Our Apple App Store privacy disclosures, required privacy manifests, Google Play Data Safety disclosures, and actual app behavior are intended to remain consistent with this policy.</p>
+          <p>The external services used by LM Keyboard may include Google AdMob and UMP for advertising and consent, Google Apps Script and associated Google-hosted services for dictionary submissions, GitHub and Hugging Face for dictionary distribution and synchronization, and Google Gemini for optional online translation. These services receive information needed for their respective functions, including ordinary network metadata. The advertising SDK may perform its own advertising measurement and diagnostic processing; this is separate from dictionary contributions and keyboard text. The hosted privacy policy page stores your chosen light or dark appearance in your browser’s local storage. Its hosting provider may process standard connection information when you visit the page. Our Apple App Store privacy disclosures, required privacy manifests, Google Play Data Safety disclosures, and actual app behavior are intended to remain consistent with this policy.</p>
         </section>
 
         <section class="card" id="sharing">
@@ -497,7 +501,7 @@
           <span class="section-no">11 · Lifecycle</span>
           <h2>Data Retention</h2>
           <p>We retain information only for as long as reasonably necessary to provide the relevant feature, meet security and legal obligations, resolve disputes, and enforce agreements. Locally stored settings, Test Keyboard notebook pages, and dictionary data generally remain on your device until you delete or reset them, reset the app, or uninstall it. Dictionary reports, suggested words, comments, or voice contributions that you deliberately submit may be retained for review, moderation, synchronization, dictionary maintenance, and recordkeeping.</p>
-          <p>A photo selected for a custom keyboard theme remains on the device as part of the theme until you replace or delete the theme or remove the app. Google AdMob may retain information in accordance with its own published policies and legal obligations. When information controlled by LM Keyboard is no longer reasonably needed, we delete or anonymize it where reasonably possible. You may contact us to request deletion of personal information controlled by LM Keyboard, subject to applicable legal, security, and technical limitations.</p>
+          <p>A photo selected for a custom keyboard theme remains on the device as part of the theme until you replace or delete the theme or remove the app. You can clear a saved Gemini API key in the AI translation settings. External services may have separate retention policies. Approved dictionary content already distributed to other users may remain in previously downloaded copies; deleting the app does not delete previously submitted contributions from the backend. Google AdMob may retain information in accordance with its own published policies and legal obligations. When information controlled by LM Keyboard is no longer reasonably needed, we delete or anonymize it where reasonably possible. To request access, correction, deletion or withdrawal of consent for personal information controlled by LM Keyboard, email the privacy team below. Describe the relevant submission or feature and provide only the information necessary to locate it. We will review the request and may ask for reasonably necessary verification. Requests are subject to applicable legal, security, and technical limitations. For advertising consent choices, use the in-app Privacy Choices entry when available; for data controlled independently by an external provider, its own privacy request procedures may also apply.</p>
         </section>
 
         <section class="card" id="children">
@@ -516,7 +520,7 @@
         <section class="card" id="contact">
           <span class="section-no">14 · Contact</span>
           <h2>Contact</h2>
-          <p>Questions, privacy-rights requests, deletion requests, or concerns about LM Keyboard for iOS or Android can be sent to:</p>
+          <p>Questions, privacy-rights requests, deletion requests, advertising concerns, or other privacy concerns about LM Keyboard for iOS or Android can be sent to:</p>
           <p><strong>LM Keyboard Privacy Team</strong><br>Developer: NEmin<br><a href="mailto:monwordnmw@gmail.com">monwordnmw@gmail.com</a></p>
           <div class="contact-row">
             <a class="button primary" href="mailto:monwordnmw@gmail.com">
@@ -555,7 +559,8 @@
       const cards = [...document.querySelectorAll('.card')];
       const tocLinks = [...document.querySelectorAll('.toc a')];
       const sections = tocLinks.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
-      const storedTheme = localStorage.getItem('lm-theme');
+      let storedTheme = null;
+      try { storedTheme = localStorage.getItem('lm-theme'); } catch (_) { /* storage unavailable */ }
 
       const heroLogo = brandLogo.cloneNode();
       heroLogo.removeAttribute('id');
@@ -581,7 +586,7 @@
       themeToggle.addEventListener('click', () => {
         const next = effectiveDark() ? 'light' : 'dark';
         root.dataset.theme = next;
-        localStorage.setItem('lm-theme', next);
+        try { localStorage.setItem('lm-theme', next); } catch (_) { /* storage unavailable */ }
         updateThemeButton();
       });
 
